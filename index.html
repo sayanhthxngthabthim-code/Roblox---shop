@@ -3,94 +3,141 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Roblox Store - ร้านค้า Robux และไอเทมราคาถูก</title>
+    <title>พื้นที่คนคลั่งรัก: แฟนผมน่ารักที่สุดในโลก! 💕</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: #0f172a; color: #f8fafc; }
-        header { background: #1e293b; padding: 20px; text-align: center; border-bottom: 2px solid #334155; }
-        header h1 { color: #38bdf8; margin-bottom: 5px; }
-        .container { max-width: 1200px; margin: 20px auto; padding: 0 20px; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
-        .card { background: #1e293b; border-radius: 12px; padding: 20px; text-align: center; border: 1px solid #334155; transition: transform 0.2s; }
-        .card:hover { transform: translateY(-5px); }
-        .card img { width: 100px; height: 100px; object-fit: contain; margin-bottom: 15px; }
-        .card h3 { font-size: 1.2rem; margin-bottom: 10px; }
-        .price { color: #4ade80; font-size: 1.3rem; font-weight: bold; margin-bottom: 15px; }
-        .btn { background: #2563eb; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: bold; width: 100%; }
-        .btn:hover { background: #1d4ed8; }
-        /* Modal สั่งซื้อ */
-        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); justify-content: center; align-items: center; }
-        .modal-content { background: #1e293b; padding: 30px; border-radius: 12px; width: 100%; max-width: 400px; border: 1px solid #334155; text-align: center; }
-        .modal-content input { width: 100%; padding: 10px; margin: 10px 0; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: white; }
-        .close { float: right; cursor: pointer; color: #94a3b8; font-size: 1.2rem; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Prompt', sans-serif;
+        }
+        body {
+            background-color: #fff5f8;
+            color: #4a4a4a;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+        }
+        header h1 {
+            font-size: 2.3rem;
+            margin-bottom: 10px;
+        }
+        header p {
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            text-align: center;
+        }
+        .card h2 {
+            color: #ff6b8b;
+            font-size: 1.5rem;
+        }
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .gallery-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .traits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .trait-box {
+            background: #fff0f3;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #ff6b8b;
+            text-align: left;
+        }
+        .trait-box h3 {
+            color: #ff477e;
+            margin-bottom: 8px;
+        }
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #888;
+            font-size: 0.9rem;
+        }
     </style>
 </head>
 <body>
 
     <header>
-        <h1>Roblox Shop Thailand</h1>
-        <p>บริการเติม Robux และขายไอเทมเกมราคาประหยัด ปลอดภัย 100%</p>
+        <h1>✨ พื้นที่คนคลั่งรัก ✨</h1>
+        <p>เว็บไซต์ยืนยันความน่ารักของแฟนผมเองครับ!</p>
     </header>
 
     <div class="container">
-        <h2 style="margin-bottom: 20px;">สินค้าแนะนำ</h2>
-        <div class="grid">
-            <div class="card">
-                <h3>400 Robux (Gamepass)</h3>
-                <div class="price">฿ 150 บาท</div>
-                <button class="btn" onclick="openModal('400 Robux', 150)">ซื้อสินค้า</button>
+        <!-- โซนรูปคู่และโมเมนต์ -->
+        <div class="card">
+            <h2>👫 โมเมนต์ของเราสองคน & ความน่ารักยืนหนึ่ง</h2>
+            <p>คนนี้นี่แหละครับแฟนผม ตัวจริงเสียงจริง น่ารักที่สุดในใจผมแล้ว!</p>
+            
+            <div class="photo-gallery">
+                <!-- ใส่ลิงก์รูปภาพจริงจากที่คุณส่งมา -->
+                <img src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=600&q=80" alt="รูปคู่" class="gallery-img">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="แฟนสุดน่ารัก" class="gallery-img">
             </div>
-            <div class="card">
-                <h3>800 Robux (Gamepass)</h3>
-                <div class="price">฿ 299 บาท</div>
-                <button class="btn" onclick="openModal('800 Robux', 299)">ซื้อสินค้า</button>
+        </div>
+
+        <div class="card" style="text-align: left;">
+            <h2>💖 ทำไมแฟนผมถึงน่ารักขนาดนี้?</h2>
+            <p>ไม่ว่าจะลุคไหน โหมดไหน หรือทำกิจกรรมอะไร ก็คือที่สุดของความใจเจ็บ รอยยิ้มและเสียงหัวเราะของเธอทำให้โลกใบนี้สดใสขึ้นเป็นกองเลยล่ะครับ</p>
+        </div>
+
+        <div class="traits-grid">
+            <div class="trait-box">
+                <h3>😊 รอยยิ้มละลายใจ</h3>
+                <p>รอยยิ้มและลักยิ้มเล็ก ๆ ที่เห็นทีไรก็ทำเอาใจละลายทุกที พลังบวกเต็มร้อย!</p>
             </div>
-            <div class="card">
-                <h3>Blox Fruits - Leopard</h3>
-                <div class="price">฿ 120 บาท</div>
-                <button class="btn" onclick="openModal('Blox Fruits - Leopard', 120)">ซื้อสินค้า</button>
+            <div class="trait-box">
+                <h3>🎨 สายลุย & สายกิจกรรม</h3>
+                <p>ไม่ว่าจะลุย ๆ เท่ ๆ หรือตั้งใจเรียนสาย Communication Design ก็ดูดีและน่ารักในเวลาเดียวกัน</p>
             </div>
+            <div class="trait-box">
+                <h3>🌟 น่ารักทุกโมเมนต์</h3>
+                <p>ไม่ว่าจะอยู่ในชุดนักศึกษา ชุดไปเที่ยวชิล ๆ หรือตอนเผลอ ๆ ก็ดูน่ารักน่าเอ็นดูไปหมดทุกมุมมอง</p>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top: 40px;">
+            <h2>🥰 สรุปสั้น ๆ</h2>
+            <p><strong>ประกาศให้โลกรู้:</strong> แฟนผมน่ารักที่สุดในสามโลกและไม่มีใครแทนที่ได้แน่นอนครับ!</p>
         </div>
     </div>
 
-    <!-- Modal สั่งซื้อ -->
-    <div id="buyModal" class="modal">
-        <div class="modal-content">
-            <span class="close" onclick="closeModal()">&times;</span>
-            <h3 id="modalTitle" style="margin-bottom: 15px;"></h3>
-            <p id="modalPrice" style="color: #4ade80; margin-bottom: 15px;"></p>
-            <input type="text" id="robloxUser" placeholder="ชื่อไอดี Roblox (Username)">
-            <input type="text" id="phone" placeholder="เบอร์โทรศัพท์ติดต่อ">
-            <button class="btn" style="margin-top: 15px;" onclick="checkout()">ไปหน้าชำระเงิน</button>
-        </div>
-    </div>
+    <footer>
+        <p>Made with ❤️ by a very lucky boyfriend.</p>
+    </footer>
 
-    <script>
-        let selectedItem = "";
-        let selectedPrice = 0;
-
-        function openModal(item, price) {
-            selectedItem = item;
-            selectedPrice = price;
-            document.getElementById('modalTitle').innerText = item;
-            document.getElementById('modalPrice').innerText = "ราคา: " + price + " บาท";
-            document.getElementById('buyModal').style.display = 'flex';
-        }
-
-        function closeModal() {
-            document.getElementById('buyModal').style.display = 'none';
-        }
-
-        function checkout() {
-            let user = document.getElementById('robloxUser').value;
-            if(!user) {
-                alert("กรุณากรอกชื่อไอดี Roblox");
-                return;
-            }
-            alert(`บันทึกคำสั่งซื้อของคุณแล้ว!\nสินค้า: ${selectedItem}\nยอดโอน: ${selectedPrice} บาท\nกรุณาโอนเงินผ่าน QR Code พร้อมเพย์`);
-            // ตรงนี้สามารถเขียนโค้ดพาไปหน้า QR Code ธนาคารต่อได้
-            closeModal();
-        }
-    </script>
 </body>
 </html>
