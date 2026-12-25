@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roblox Store - ร้านค้า Robux และไอเทมราคาถูก</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #0f172a; color: #f8fafc; }
+        header { background: #1e293b; padding: 20px; text-align: center; border-bottom: 2px solid #334155; }
+        header h1 { color: #38bdf8; margin-bottom: 5px; }
+        .container { max-width: 1200px; margin: 20px auto; padding: 0 20px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .card { background: #1e293b; border-radius: 12px; padding: 20px; text-align: center; border: 1px solid #334155; transition: transform 0.2s; }
+        .card:hover { transform: translateY(-5px); }
+        .card img { width: 100px; height: 100px; object-fit: contain; margin-bottom: 15px; }
+        .card h3 { font-size: 1.2rem; margin-bottom: 10px; }
+        .price { color: #4ade80; font-size: 1.3rem; font-weight: bold; margin-bottom: 15px; }
+        .btn { background: #2563eb; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: bold; width: 100%; }
+        .btn:hover { background: #1d4ed8; }
+        /* Modal สั่งซื้อ */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); justify-content: center; align-items: center; }
+        .modal-content { background: #1e293b; padding: 30px; border-radius: 12px; width: 100%; max-width: 400px; border: 1px solid #334155; text-align: center; }
+        .modal-content input { width: 100%; padding: 10px; margin: 10px 0; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: white; }
+        .close { float: right; cursor: pointer; color: #94a3b8; font-size: 1.2rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Roblox Shop Thailand</h1>
+        <p>บริการเติม Robux และขายไอเทมเกมราคาประหยัด ปลอดภัย 100%</p>
+    </header>
+
+    <div class="container">
+        <h2 style="margin-bottom: 20px;">สินค้าแนะนำ</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>400 Robux (Gamepass)</h3>
+                <div class="price">฿ 150 บาท</div>
+                <button class="btn" onclick="openModal('400 Robux', 150)">ซื้อสินค้า</button>
+            </div>
+            <div class="card">
+                <h3>800 Robux (Gamepass)</h3>
+                <div class="price">฿ 299 บาท</div>
+                <button class="btn" onclick="openModal('800 Robux', 299)">ซื้อสินค้า</button>
+            </div>
+            <div class="card">
+                <h3>Blox Fruits - Leopard</h3>
+                <div class="price">฿ 120 บาท</div>
+                <button class="btn" onclick="openModal('Blox Fruits - Leopard', 120)">ซื้อสินค้า</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal สั่งซื้อ -->
+    <div id="buyModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3 id="modalTitle" style="margin-bottom: 15px;"></h3>
+            <p id="modalPrice" style="color: #4ade80; margin-bottom: 15px;"></p>
+            <input type="text" id="robloxUser" placeholder="ชื่อไอดี Roblox (Username)">
+            <input type="text" id="phone" placeholder="เบอร์โทรศัพท์ติดต่อ">
+            <button class="btn" style="margin-top: 15px;" onclick="checkout()">ไปหน้าชำระเงิน</button>
+        </div>
+    </div>
+
+    <script>
+        let selectedItem = "";
+        let selectedPrice = 0;
+
+        function openModal(item, price) {
+            selectedItem = item;
+            selectedPrice = price;
+            document.getElementById('modalTitle').innerText = item;
+            document.getElementById('modalPrice').innerText = "ราคา: " + price + " บาท";
+            document.getElementById('buyModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('buyModal').style.display = 'none';
+        }
+
+        function checkout() {
+            let user = document.getElementById('robloxUser').value;
+            if(!user) {
+                alert("กรุณากรอกชื่อไอดี Roblox");
+                return;
+            }
+            alert(`บันทึกคำสั่งซื้อของคุณแล้ว!\nสินค้า: ${selectedItem}\nยอดโอน: ${selectedPrice} บาท\nกรุณาโอนเงินผ่าน QR Code พร้อมเพย์`);
+            // ตรงนี้สามารถเขียนโค้ดพาไปหน้า QR Code ธนาคารต่อได้
+            closeModal();
+        }
+    </script>
+</body>
+</html>
